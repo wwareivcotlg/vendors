@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vendor Marketplace | COTLG National Convention</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script>
+/* ============================================================
+   ✏️  EDIT YOUR CONTENT HERE — everything the page displays
+   lives in this one block. Change the text, save the file,
+   refresh the browser. Nothing below this block needs touching.
+   ============================================================ */
+
+const PAGE = {
+  eyebrow: "Church of the Living God Inc. C.W.F.F.",
+  title: "Vendor Marketplace",
+  convention: "134th National Convention",           // ← update convention number here
+  theme: "One Faith, One Fellowship, One Future",     // ← convention theme
+
+  welcomeHeading: "A Word of Welcome",
+  welcomeParagraphs: [
+    "We are delighted to welcome our Vendors to our 134th National Convention’s Vendor Marketplace. Our vendors have traveled from near and far to share an exceptional variety of products.",
+    "As you enjoy this time of worship, fellowship and spiritual renewal, we encourage you to visit each vendor’s booth to support their businesses. Your purchases not only bless these entrepreneurs but also help strengthen faith-based businesses that serve our communities.",
+    "Take time to browse, shop and connect with our vendors throughout this convention. We pray you discover unique treasures while building meaningful relationships.",
+    "Thank you for supporting our vendors and helping to make this year’s convention a memorable celebration of One Faith, One Fellowship, One Future."
+  ],
+  signatureClosing: "Your Sister in Christ,",
+  signatureName: "Sister Dale Evans-Blackmon",
+  signatureTitle: "Director, National Convention Services"
+};
+
+/* ------------------------------------------------------------
+   VENDORS — to add a vendor, copy one { ... } block (including
+   the comma after the closing brace) and edit the fields.
+   • "website" and "phone" are optional — delete the line or
+     leave it as "" if not needed.
+   • "category" controls the small tag on the card and the
+     filter chips. Reuse existing category names when possible.
+   ------------------------------------------------------------ */
+
+const VENDORS = [
+  {
+    name: "Unique Boutique & Things",
+    category: "Apparel & Accessories",
+    description: "Unique Boutique offers a selection of fashionable apparel, accessories and special items designed to help you express your personal style with elegance and confidence. You can find unique and inspiring pieces.",
+    proprietor: "Evangelist Dianna Culberson",
+    email: "dianna205nf@windstrem.net",
+    website: ""
+  },
+  {
+    name: "GTR Designs & Embroidery",
+    category: "Custom Apparel",
+    description: "GTR specializes in custom Church of The Living God apparel designed for church members and ministries. Their collection features other custom crafted items. GTR combines exceptional craftsmanship with attention to detail. Explore the variety of custom-made designs.",
+    proprietor: "Elder Kourtney Teat",
+    email: "theteatgroup@yahoo.com",
+    website: ""
+  },
+  {
+    name: "Lady of Elegance Boutique, LLC",
+    category: "Apparel & Accessories",
+    description: "Lady of Elegance Boutique offers fashionable elegant apparel and accessories that inspire confidence, grace and style. If you’re looking for a sophisticated, a playful or a casual look, Lady of Elegance has that something special just for you.",
+    proprietor: "Sharon Davis",
+    email: "ladyofelegance50@gmail.com",
+    website: ""
+  },
+  {
+    name: "Armon Kristian Jewelry",
+    category: "Jewelry",
+    description: "Armon Kristian Jewelry designs pieces that reflect artistry, elegance and individuality. This collection also offers stylish denim bags and timeless sterling silver that will complement both your everyday and special occasion wear. These creations are made with care and creativity.",
+    proprietor: "Tiffanie Walker",
+    email: "dragnfly92@gmail.com",
+    website: ""
+  },
+  {
+    name: "Wade Corsages",
+    category: "Handcrafted Gifts",
+    description: "Wade Corsages specializes in creating beautifully handcrafted corsages, lace caps, leather and cloth caps and elegant jewelry designed to make every occasion unforgettable. Each piece is thoughtfully crafted with detail, quality and style.",
+    proprietor: "Robin & Nellita Wade",
+    email: "robinlwade@gmail.com",
+    website: ""
+  },
+  {
+    name: "Paw Paw Pickles, LLC",
+    category: "Food & Treats",
+    description: "Paw Paw Pickles caters to the Picky Pickle Lover. Each jar is packed with pickles made from the freshest, natural ingredients. They handpick a selection of the finest pickles and condiments. From classic dill to exotic flavors, they have something for every picklover.",
+    proprietor: "Overseer Tony and Evangelist Dr. Cynthia Hines",
+    email: "pawpawpicklesnthings@gmail.com",
+    website: "pawpawpicklesnthings.com"
+  },
+  {
+    name: "Bling Queen Accessories",
+    category: "Jewelry",
+    description: "Bling Queen Accessories offers a collection of blinged statement accessories and specialty items designed to complement every woman’s unique style. Each piece is thoughtfully selected to help you look and feel your very best.",
+    proprietor: "Kathryn Hayes",
+    email: "kanolano3@gmail.com",
+    website: ""
+  },
+  {
+    name: "Aging Beautifully",
+    category: "Beauty & Books",
+    description: "Aging Beautifully offers a variety of products from paparazzi jewelry, hair care products, clothing and books. If you’re looking to refresh your look with affordable jewelry, care for your hair, find a wonderful read or add sparkle to your wardrobe, this one stop shopping experience is just right for you.",
+    proprietor: "Sheree Tait",
+    email: "sheree.tait@outlook.com",
+    website: ""
+  }
+];
+
+/* ============================================================
+   🔒  END OF EDITABLE CONTENT — code below renders the page.
+   ============================================================ */
+</script>
+
+<style>
+  :root {
+    --plum: #3d1e4e;
+    --plum-deep: #2a1338;
+    --plum-soft: #5b3a72;
+    --gold: #c9973a;
+    --gold-bright: #e0b45f;
+    --ivory: #faf6ef;
+    --card: #ffffff;
+    --ink: #2b2333;
+    --ink-soft: #6b6076;
+    --line: #e8dfd2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Outfit', system-ui, sans-serif;
+    background: var(--ivory);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    background:
+      radial-gradient(ellipse 120% 90% at 50% -20%, var(--plum-soft), transparent 60%),
+      var(--plum-deep);
+    color: var(--ivory);
+    text-align: center;
+    padding: 3.2rem 1.25rem 4.4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+    font-weight: 600;
+    margin-bottom: 0.9rem;
+  }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
+    line-height: 1.1;
+    margin-bottom: 0.7rem;
+  }
+  .convention-line {
+    font-size: 0.95rem;
+    color: rgba(250, 246, 239, 0.85);
+    font-weight: 500;
+  }
+  .theme-line {
+    display: inline-block;
+    margin-top: 1.1rem;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.02rem;
+    color: var(--gold-bright);
+    border-top: 1px solid rgba(224, 180, 95, 0.45);
+    border-bottom: 1px solid rgba(224, 180, 95, 0.45);
+    padding: 0.35rem 1.1rem;
+  }
+  /* Awning scallops along header's bottom edge */
+  .awning {
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 22px;
+    background:
+      radial-gradient(circle at 22px 0, var(--ivory) 21px, transparent 22px)
+      repeat-x;
+    background-size: 44px 22px;
+  }
+
+  /* ---------- Welcome letter ---------- */
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 1.25rem; }
+
+  .welcome {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: clamp(1.5rem, 4vw, 2.6rem);
+    margin: 2.4rem auto;
+    max-width: 760px;
+    box-shadow: 0 2px 14px rgba(61, 30, 78, 0.06);
+  }
+  .welcome h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.55rem;
+    color: var(--plum);
+    margin-bottom: 1rem;
+  }
+  .welcome p { margin-bottom: 1rem; color: var(--ink); font-size: 0.98rem; }
+  .signature { margin-top: 1.4rem; }
+  .signature .closing { color: var(--ink-soft); font-size: 0.95rem; }
+  .signature .name {
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem;
+    color: var(--plum);
+    font-weight: 600;
+    margin-top: 0.15rem;
+  }
+  .signature .title { font-size: 0.88rem; color: var(--ink-soft); }
+
+  /* ---------- Section heading + controls ---------- */
+  .section-head { text-align: center; margin: 3rem 0 1.4rem; }
+  .section-head h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.7rem, 4.5vw, 2.3rem);
+    color: var(--plum);
+  }
+  .section-head .count { color: var(--ink-soft); font-size: 0.92rem; margin-top: 0.3rem; }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1.8rem;
+  }
+  .search-box {
+    flex: 1 1 260px;
+    max-width: 340px;
+    padding: 0.62rem 1rem;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    background: var(--card);
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .search-box:focus { border-color: var(--gold); }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; justify-content: center; }
+  .chip {
+    border: 1.5px solid var(--line);
+    background: var(--card);
+    color: var(--ink-soft);
+    border-radius: 999px;
+    padding: 0.4rem 0.95rem;
+    font-family: inherit;
+    font-size: 0.83rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .chip:hover { border-color: var(--gold); color: var(--plum); }
+  .chip.active {
+    background: var(--plum);
+    border-color: var(--plum);
+    color: var(--ivory);
+  }
+  .chip:focus-visible, .search-box:focus-visible, .btn:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  /* ---------- Vendor cards ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.4rem;
+    padding-bottom: 3.5rem;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 10px rgba(61, 30, 78, 0.05);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(61, 30, 78, 0.12);
+  }
+  /* Each card gets a striped booth-awning band with scalloped edge */
+  .card-awning {
+    height: 26px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--plum) 0 22px,
+      var(--gold) 22px 44px
+    );
+    position: relative;
+  }
+  .card-awning::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -10px;
+    height: 10px;
+    background:
+      radial-gradient(circle at 11px 0, var(--plum) 10px, transparent 11px) repeat-x;
+    background-size: 44px 10px;
+  }
+  .card-awning.alt::after {
+    background:
+      radial-gradient(circle at 11px 0, var(--gold) 10px, transparent 11px) repeat-x;
+    background-size: 44px 10px;
+  }
+  .card-body { padding: 1.6rem 1.4rem 1.3rem; display: flex; flex-direction: column; flex: 1; }
+  .tag {
+    align-self: flex-start;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--plum);
+    background: rgba(201, 151, 58, 0.16);
+    border-radius: 999px;
+    padding: 0.22rem 0.7rem;
+    margin-bottom: 0.7rem;
+  }
+  .card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.28rem;
+    color: var(--plum);
+    line-height: 1.25;
+    margin-bottom: 0.55rem;
+  }
+  .card .desc { font-size: 0.92rem; color: var(--ink-soft); flex: 1; }
+  .proprietor {
+    margin-top: 1rem;
+    padding-top: 0.85rem;
+    border-top: 1px dashed var(--line);
+    font-size: 0.88rem;
+  }
+  .proprietor .label {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    display: block;
+  }
+  .proprietor .who { color: var(--ink); font-weight: 600; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 999px;
+    padding: 0.45rem 1rem;
+    transition: all 0.15s;
+  }
+  .btn-email { background: var(--plum); color: var(--ivory); }
+  .btn-email:hover { background: var(--plum-soft); }
+  .btn-site { border: 1.5px solid var(--gold); color: var(--plum); }
+  .btn-site:hover { background: rgba(201, 151, 58, 0.12); }
+
+  .empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--ink-soft);
+    padding: 3rem 1rem;
+    font-size: 0.95rem;
+  }
+
+  footer {
+    background: var(--plum-deep);
+    color: rgba(250, 246, 239, 0.75);
+    text-align: center;
+    font-size: 0.82rem;
+    padding: 1.6rem 1.25rem;
+  }
+  footer .theme {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--gold-bright);
+    font-size: 0.95rem;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card, .card:hover { transition: none; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow" id="hdr-eyebrow"></div>
+  <h1 id="hdr-title"></h1>
+  <div class="convention-line" id="hdr-convention"></div>
+  <div class="theme-line" id="hdr-theme"></div>
+  <div class="awning" aria-hidden="true"></div>
+</header>
+
+<main class="wrap">
+  <section class="welcome" id="welcome"></section>
+
+  <div class="section-head">
+    <h2>Meet Our Vendors</h2>
+    <div class="count" id="count"></div>
+  </div>
+
+  <div class="controls">
+    <input type="search" class="search-box" id="search" placeholder="Search vendors…" aria-label="Search vendors">
+    <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  <span class="theme" id="ftr-theme"></span>
+  <span id="ftr-org"></span>
+</footer>
+
+<script>
+  // ---------- Render header, welcome, footer ----------
+  document.getElementById('hdr-eyebrow').textContent = PAGE.eyebrow;
+  document.getElementById('hdr-title').textContent = PAGE.title;
+  document.getElementById('hdr-convention').textContent = PAGE.convention;
+  document.getElementById('hdr-theme').textContent = PAGE.theme;
+  document.getElementById('ftr-theme').textContent = PAGE.theme;
+  document.getElementById('ftr-org').textContent = PAGE.eyebrow + " · " + PAGE.convention;
+  document.title = PAGE.title + " | " + PAGE.convention;
+
+  const welcome = document.getElementById('welcome');
+  let wHtml = '<h2>' + esc(PAGE.welcomeHeading) + '</h2>';
+  PAGE.welcomeParagraphs.forEach(p => { wHtml += '<p>' + esc(p) + '</p>'; });
+  wHtml += '<div class="signature">' +
+           '<div class="closing">' + esc(PAGE.signatureClosing) + '</div>' +
+           '<div class="name">' + esc(PAGE.signatureName) + '</div>' +
+           '<div class="title">' + esc(PAGE.signatureTitle) + '</div></div>';
+  welcome.innerHTML = wHtml;
+
+  // ---------- Filters ----------
+  const categories = ['All', ...new Set(VENDORS.map(v => v.category).filter(Boolean))];
+  let activeCategory = 'All';
+  let searchTerm = '';
+
+  const chipsEl = document.getElementById('chips');
+  categories.forEach(cat => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (cat === 'All' ? ' active' : '');
+    b.textContent = cat;
+    b.addEventListener('click', () => {
+      activeCategory = cat;
+      chipsEl.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.textContent === cat));
+      render();
+    });
+    chipsEl.appendChild(b);
+  });
+
+  document.getElementById('search').addEventListener('input', e => {
+    searchTerm = e.target.value.trim().toLowerCase();
+    render();
+  });
+
+  // ---------- Render vendor cards ----------
+  function render() {
+    const grid = document.getElementById('grid');
+    const filtered = VENDORS.filter(v => {
+      const inCat = activeCategory === 'All' || v.category === activeCategory;
+      const hay = (v.name + ' ' + v.description + ' ' + v.proprietor + ' ' + (v.category || '')).toLowerCase();
+      return inCat && (!searchTerm || hay.includes(searchTerm));
+    });
+
+    document.getElementById('count').textContent =
+      filtered.length === VENDORS.length
+        ? VENDORS.length + ' vendors serving our fellowship'
+        : 'Showing ' + filtered.length + ' of ' + VENDORS.length + ' vendors';
+
+    if (!filtered.length) {
+      grid.innerHTML = '<div class="empty">No vendors match your search. Clear the search box or choose “All” to see every vendor.</div>';
+      return;
+    }
+
+    grid.innerHTML = filtered.map((v, i) => {
+      const site = v.website ? normalizeUrl(v.website) : null;
+      return '<article class="card">' +
+        '<div class="card-awning' + (i % 2 ? ' alt' : '') + '" aria-hidden="true"></div>' +
+        '<div class="card-body">' +
+          (v.category ? '<span class="tag">' + esc(v.category) + '</span>' : '') +
+          '<h3>' + esc(v.name) + '</h3>' +
+          '<p class="desc">' + esc(v.description) + '</p>' +
+          '<div class="proprietor"><span class="label">Proprietor' + (v.proprietor.includes('&') || /\band\b/i.test(v.proprietor) ? 's' : '') + '</span>' +
+          '<span class="who">' + esc(v.proprietor) + '</span></div>' +
+          '<div class="links">' +
+            (v.email ? '<a class="btn btn-email" href="mailto:' + encodeURIComponent(v.email) + '">✉ Email</a>' : '') +
+            (site ? '<a class="btn btn-site" href="' + site + '" target="_blank" rel="noopener">Visit website ↗</a>' : '') +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+  }
+
+  function normalizeUrl(u) {
+    return /^https?:\/\//i.test(u) ? u : 'https://' + u;
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  render();
+</script>
+</body>
+</html>
